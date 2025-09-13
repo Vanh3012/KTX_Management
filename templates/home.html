@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Trang chủ{% endblock %}
+
+{% block content %}
+<div class="text-center mt-12">
+    <h1 class="text-3xl font-bold text-gray-800">Chào mừng đến với Hệ thống Quản lý Ký túc xá</h1>
+    <p class="mt-4 text-gray-600">
+        Hãy đăng ký hoặc đăng nhập để sử dụng các dịch vụ như đăng ký phòng,
+        thanh toán tiền phòng, điện, nước và nhiều hơn nữa.
+    </p>
+
+    <div class="mt-6 space-x-4">
+        <a href="{{ url_for('register') }}"
+            class="px-6 py-2 bg-green-500 text-white rounded-lg shadow hover:bg-green-600">Đăng ký</a>
+        <a href="{{ url_for('login') }}"
+            class="px-6 py-2 bg-blue-500 text-white rounded-lg shadow hover:bg-blue-600">Đăng nhập</a>
+    </div>
+</div>
+{% endblock %}

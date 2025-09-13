@@ -1,0 +1,145 @@
+{% extends "student_base.html" %}
+{% block title %}Thanh toán hóa đơn{% endblock %}
+{% block content %}
+
+<h2 class="text-2xl font-semibold mb-6">Thanh toán hóa đơn</h2>
+
+<!-- Dropdown chọn loại hóa đơn -->
+<div class="mb-4">
+    <label class="font-medium mr-2">Chọn loại hóa đơn:</label>
+    <select id="billType" class="border rounded px-3 py-2">
+        <option value="dorm">Hóa đơn tiền phòng</option>
+        <option value="utility">Hóa đơn điện / nước</option>
+        <option value="laundry">Hóa đơn giặt sấy</option>
+    </select>
+</div>
+
+<!-- ================= TIỀN PHÒNG ================= -->
+<div id="table-dorm" class="bill-table">
+    <h3 class="text-xl font-semibold mb-2">Hóa đơn tiền phòng</h3>
+    <table class="min-w-full bg-white rounded shadow mb-6 text-center">
+        <thead class="bg-gray-800 text-white">
+            <tr>
+                <th class="px-4 py-2">Phòng</th>
+                <th class="px-4 py-2">Cơ sở</th>
+                <th class="px-4 py-2">Số tiền</th>
+                <th class="px-4 py-2">Trạng thái</th>
+                <th class="px-4 py-2">Ngày tạo</th>
+                <th class="px-4 py-2">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bill in dorm_bills %}
+            <tr class="border-b">
+                <td>{{ bill.room_number }}</td>
+                <td>{{ bill.campus }} - {{ bill.block }}</td>
+                <td>{{ "{:,.0f}".format(bill.amount) }} đ</td>
+                <td>
+                    {% if bill.status == 'unpaid' %}<span class="text-yellow-600">Chưa thanh toán</span>{% else %}<span
+                        class="text-green-600">Đã thanh toán</span>{% endif %}
+                </td>
+                <td>{{ bill.created_at }}</td>
+                <td>
+                    {% if bill.status == 'unpaid' %}
+                    <a href="{{ url_for('pay_bill', payment_id=bill.id) }}"
+                        class="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700">Thanh toán</a>
+                    {% else %}
+                    --
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ================= ĐIỆN NƯỚC ================= -->
+<div id="table-utility" class="bill-table hidden">
+    <h3 class="text-xl font-semibold mb-2">Hóa đơn điện / nước</h3>
+    <table class="min-w-full bg-white rounded shadow mb-6 text-center">
+        <thead class="bg-gray-800 text-white">
+            <tr>
+                <th class="px-4 py-2">Tháng</th>
+                <th class="px-4 py-2">Số tiền</th>
+                <th class="px-4 py-2">Trạng thái</th>
+                <th class="px-4 py-2">Ngày tạo</th>
+                <th class="px-4 py-2">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bill in utility_bills %}
+            <tr class="border-b">
+                <td>{{ bill.month_year }}</td>
+                <td>{{ "{:,.0f}".format(bill.amount) }} đ</td>
+                <td>
+                    {% if bill.status == 'unpaid' %}<span class="text-yellow-600">Chưa thanh toán</span>{% else %}<span
+                        class="text-green-600">Đã thanh toán</span>{% endif %}
+                </td>
+                <td>{{ bill.created_at }}</td>
+                <td>
+                    {% if bill.status == 'unpaid' %}
+                    <a href="{{ url_for('pay_bill', payment_id=bill.id) }}"
+                        class="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700">Thanh toán</a>
+                    {% else %}
+                    --
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ================= GIẶT SẤY ================= -->
+<div id="table-laundry" class="bill-table hidden">
+    <h3 class="text-xl font-semibold mb-2">Hóa đơn giặt sấy</h3>
+    <table class="min-w-full bg-white rounded shadow text-center">
+        <thead class="bg-gray-800 text-white">
+            <tr>
+                <th class="px-4 py-2">Gói dịch vụ</th>
+                <th class="px-4 py-2">Số tiền</th>
+                <th class="px-4 py-2">Trạng thái</th>
+                <th class="px-4 py-2">Ngày tạo</th>
+                <th class="px-4 py-2">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bill in laundry_bills %}
+            <tr class="border-b">
+                <td>
+                    {% if bill.laundry_plan == 'week' %} Gói tuần {% endif %}
+                    {% if bill.laundry_plan == 'month' %} Gói tháng {% endif %}
+                    {% if bill.laundry_plan == 'quarter' %} Gói quý {% endif %}
+                </td>
+                <td>{{ "{:,.0f}".format(bill.amount) }} đ</td>
+                <td>
+                    {% if bill.status == 'unpaid' %}<span class="text-yellow-600">Chưa thanh toán</span>{% else %}<span
+                        class="text-green-600">Đã thanh toán</span>{% endif %}
+                </td>
+                <td>{{ bill.created_at }}</td>
+                <td>
+                    {% if bill.status == 'unpaid' %}
+                    <a href="{{ url_for('pay_bill', payment_id=bill.id) }}"
+                        class="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700">Thanh toán</a>
+                    {% else %}
+                    --
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Script JS để ẩn/hiện bảng -->
+<script>
+    const select = document.getElementById("billType");
+    const tables = document.querySelectorAll(".bill-table");
+
+    select.addEventListener("change", () => {
+        tables.forEach(t => t.classList.add("hidden"));
+        document.getElementById("table-" + select.value).classList.remove("hidden");
+    });
+</script>
+
+{% endblock %}

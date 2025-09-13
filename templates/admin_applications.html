@@ -1,0 +1,52 @@
+{% extends "admin_base.html" %}
+{% block title %}Quản lý đơn đăng ký{% endblock %}
+
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">Danh sách đơn đăng ký</h2>
+
+<table class="min-w-full bg-white rounded shadow">
+    <thead class="bg-gray-800 text-white">
+        <tr>
+            <th class="px-4 py-2">Họ tên</th>
+            <th class="px-4 py-2">MSSV</th>
+            <th class="px-4 py-2">Lớp</th>
+            <th class="px-4 py-2">Cơ sở</th>
+            <th class="px-4 py-2">Phòng</th>
+            <th class="px-4 py-2">Trạng thái</th>
+            <th class="px-4 py-2">Ngày nộp</th>
+            <th class="px-4 py-2">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in apps %}
+        <tr class="border-b hover:bg-gray-50">
+            <td class="px-4 py-2">{{ app.full_name }}</td>
+            <td class="px-4 py-2">{{ app.student_id }}</td>
+            <td class="px-4 py-2">{{ app.class_id }}</td>
+            <td class="px-4 py-2">{{ app.campus }} - {{ app.block }}</td>
+            <td class="px-4 py-2">{{ app.room_number }}</td>
+            <td class="px-4 py-2">
+                {% if app.status == 'pending' %}
+                <span class="text-yellow-600 font-medium">Chờ duyệt</span>
+                {% elif app.status == 'approved' %}
+                <span class="text-green-600 font-medium">Chờ thanh toán</span>
+                {% else %}
+                <span class="text-red-600 font-medium">Từ chối</span>
+                {% endif %}
+            </td>
+            <td class="px-4 py-2">{{ app.created_at }}</td>
+            <td class="px-4 py-2 space-x-2">
+                {% if app.status == 'pending' %}
+                <a href="{{ url_for('approve_application', app_id=app.id) }}"
+                    class="bg-green-600 text-white px-2 py-1 rounded hover:bg-green-700">Duyệt</a>
+                <a href="{{ url_for('reject_application', app_id=app.id) }}"
+                    class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">Từ chối</a>
+                {% else %}
+                <span class="text-gray-400">--</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

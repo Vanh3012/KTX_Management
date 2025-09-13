@@ -1,0 +1,71 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Dormitory App{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    
+    <!-- Navbar -->
+    {% block navbar %}
+    <nav class="bg-red-600 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="font-bold text-lg">Ký túc xá - PTIT</a>
+            <ul class="flex space-x-6">
+                <li><a href="{{ url_for('login') }}" class="hover:text-black">Đăng nhập</a></li>
+                <li><a href="{{ url_for('register') }}" class="hover:text-black">Đăng ký</a></li>
+                <li><a href="{{ url_for('ktx_info') }}" class="hover:text-black">Thông tin</a></li>
+                <li><a href="https://ptit.edu.vn/sinh-vien/ho-tro-sinh-vien" target="_blank" class="hover:text-black">Hỗ trợ</a></li>
+            </ul>
+        </div>
+    </nav>
+    {% endblock %}
+
+    <!-- Main -->
+    <main class="flex-grow container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% block footer %}
+    <footer class="bg-gray-800 text-white text-center p-1">
+        <p>Hệ thống quản lý Ký túc xá - PTIT</p>
+    </footer>
+    {% endblock %}
+
+    <!-- Flash messages -->
+    <div id="flash-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 max-w-sm w-full">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash px-4 py-3 rounded-lg shadow-lg flex justify-between items-center
+                                            {% if category == 'success' %} bg-green-100 text-green-800
+                                            {% elif category == 'danger' %} bg-red-100 text-red-800
+                                            {% else %} bg-blue-100 text-blue-800 {% endif %}">
+            <span>{{ message }}</span>
+            <button class="flash-close font-bold">✕</button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <script>
+        document.querySelectorAll('.flash').forEach((el) => {
+            setTimeout(() => { el.remove(); }, 3500); // auto ẩn sau 3.5s
+            el.querySelector('.flash-close').onclick = () => el.remove();
+        });
+    </script>
+
+
+</body>
+
+
+
+</html>

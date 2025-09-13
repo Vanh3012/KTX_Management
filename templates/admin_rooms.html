@@ -1,0 +1,71 @@
+{% extends "admin_base.html" %}
+{% block title %}Quản lý phòng{% endblock %}
+{% block content %}
+
+<h2 class="text-2xl font-semibold mb-6">Quản lý phòng</h2>
+
+<!-- Form chọn lọc -->
+<form method="GET" action="{{ url_for('admin_rooms') }}" class="flex space-x-4 mb-6">
+    <div>
+        <label class="block font-medium mb-1">Cơ sở</label>
+        <select name="campus" class="border rounded px-3 py-2">
+            <option value="">-- Tất cả --</option>
+            {% for c in campuses %}
+            <option value="{{ c }}" {% if c==selected_campus %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="block font-medium mb-1">Dãy</label>
+        <select name="block" class="border rounded px-3 py-2">
+            <option value="">-- Tất cả --</option>
+            {% for b in blocks %}
+            <option value="{{ b }}" {% if b==selected_block %}selected{% endif %}>{{ b }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="block font-medium mb-1">Số phòng</label>
+        <select name="room_number" class="border rounded px-3 py-2">
+            <option value="">-- Tất cả --</option>
+            {% for r in room_numbers %}
+            <option value="{{ r }}" {% if r==selected_room %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="flex items-end">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lọc</button>
+    </div>
+</form>
+
+<!-- Bảng danh sách phòng -->
+<table class="min-w-full bg-white rounded shadow text-center">
+    <thead class="bg-gray-800 text-white">
+        <tr>
+            <th class="px-4 py-2">Cơ sở</th>
+            <th class="px-4 py-2">Dãy</th>
+            <th class="px-4 py-2">Số phòng</th>
+            <th class="px-4 py-2">Sức chứa</th>
+            <th class="px-4 py-2">Còn trống</th>
+            <th class="px-4 py-2">Giá tiền</th>
+            <th class="px-4 py-2">Chi tiết</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for room in rooms %}
+        <tr class="border-b">
+            <td>{{ room.address }}</td>
+            <td>{{ room.block }}</td>
+            <td>{{ room.room_number }}</td>
+            <td>{{ room.capacity }}</td>
+            <td>{{ room.available }}</td>
+            <td>{{ "{:,.0f}".format(room.price) }} đ</td>
+            <td>
+                <a href="{{ url_for('admin_room_detail', room_id=room.id) }}" class="text-blue-600 hover:underline">Xem</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

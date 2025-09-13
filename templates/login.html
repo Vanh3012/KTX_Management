@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập{% endblock %}
+
+{% block content %}
+
+
+
+<div class="max-w-md mx-auto bg-white shadow-lg rounded-lg p-6 mt-10">
+    <h2 class="text-2xl font-bold mb-4 text-center">Đăng nhập</h2>
+    <form action="/login" method="POST" class="space-y-4">
+        <div>
+            <label class="block">Email</label>
+            <input type="email" name="email" required class="w-full border px-3 py-2 rounded">
+        </div>
+        <div>
+            <label class="block">Mật khẩu</label>
+            <input type="password" name="password" required class="w-full border px-3 py-2 rounded">
+        </div>
+        <button type="submit" class="w-full bg-red-600 text-white py-2 rounded hover:bg-red-800">
+            Đăng nhập
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "student_base.html" %}
+{% block title %}Đăng ký giặt sấy{% endblock %}
+{% block content %}
+
+<h2 class="text-2xl font-semibold mb-4">Đăng ký dịch vụ giặt sấy</h2>
+
+<form method="POST" class="bg-white shadow rounded p-6 space-y-4 max-w-md">
+    <div>
+        <label class="block font-medium mb-1">Chọn gói giặt sấy</label>
+        <select name="laundry_plan" required class="w-full border rounded px-3 py-2">
+            <option value="">-- Chọn gói --</option>
+            <option value="week">Gói tuần (50.000₫)</option>
+            <option value="month">Gói tháng (150.000₫)</option>
+            <option value="quarter">Gói quý (400.000₫)</option>
+        </select>
+    </div>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Đăng ký</button>
+</form>
+
+<hr class="my-6">
+
+<h3 class="text-xl font-semibold mb-2">Lịch sử đăng ký giặt sấy</h3>
+<table class="min-w-full bg-white rounded shadow text-center">
+    <thead class="bg-gray-800 text-white">
+        <tr>
+            <th class="px-4 py-2">Mã hóa đơn</th>
+            <th class="px-4 py-2">Gói</th>
+            <th class="px-4 py-2">Số tiền</th>
+            <th class="px-4 py-2">Trạng thái</th>
+            <th class="px-4 py-2">Ngày tạo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in records %}
+        <tr class="border-b">
+            <td>{{ row.id }}</td>
+            <td>
+                {% if row.laundry_plan == 'week' %} Gói tuần {% endif %}
+                {% if row.laundry_plan == 'month' %} Gói tháng {% endif %}
+                {% if row.laundry_plan == 'quarter' %} Gói quý {% endif %}
+            </td>
+            <td>{{ "{:,.0f}".format(row.amount) }} đ</td>
+            <td>
+                {% if row.status == 'unpaid' %}
+                <span class="text-yellow-600">Chưa thanh toán</span>
+                {% else %}
+                <span class="text-green-600">Đã thanh toán</span>
+                {% endif %}
+            </td>
+            <td>{{ row.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

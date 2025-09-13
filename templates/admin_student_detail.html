@@ -1,0 +1,61 @@
+{% extends "admin_base.html" %}
+{% block title %}Chi tiết sinh viên{% endblock %}
+{% block content %}
+
+<h2 class="text-2xl font-semibold mb-6">Chi tiết sinh viên</h2>
+
+<div class="bg-white shadow rounded p-6 mb-6">
+    <p><strong>MSSV:</strong> {{ student.student_id }}</p>
+    <p><strong>Họ tên:</strong> {{ student.username }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Lớp:</strong> {{ student.class_id }}</p>
+</div>
+
+<h3 class="text-xl font-semibold mb-2">Lịch sử thanh toán</h3>
+<table class="min-w-full bg-white rounded shadow text-center">
+    <thead class="bg-gray-800 text-white">
+        <tr>
+            <th class="px-4 py-2">Loại dịch vụ</th>
+            <th class="px-4 py-2">Chi tiết</th>
+            <th class="px-4 py-2">Số tiền</th>
+            <th class="px-4 py-2">Trạng thái</th>
+            <th class="px-4 py-2">Ngày tạo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bill in bills %}
+        <tr class="border-b">
+            <td>
+                {% if bill.service_type == 'dorm' %} Tiền phòng {% endif %}
+                {% if bill.service_type == 'utility' %} Điện / Nước {% endif %}
+                {% if bill.service_type == 'laundry' %} Giặt sấy {% endif %}
+            </td>
+            <td>
+                {% if bill.service_type == 'dorm' %}
+                {{ bill.campus }} - {{ bill.block }}{{ bill.room_number }}
+                {% elif bill.service_type == 'utility' %}
+                Tháng {{ bill.month_year }}
+                {% elif bill.service_type == 'laundry' %}
+                {% if bill.laundry_plan == 'week' %} Gói tuần {% endif %}
+                {% if bill.laundry_plan == 'month' %} Gói tháng {% endif %}
+                {% if bill.laundry_plan == 'quarter' %} Gói quý {% endif %}
+                {% endif %}
+            </td>
+            <td>{{ "{:,.0f}".format(bill.amount) }} đ</td>
+            <td>
+                {% if bill.status == 'unpaid' %}
+                <span class="text-yellow-600">Chưa thanh toán</span>
+                {% else %}
+                <span class="text-green-600">Đã thanh toán</span>
+                {% endif %}
+            </td>
+            <td>{{ bill.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('admin_students') }}"
+    class="inline-block mt-4 bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">Quay lại</a>
+
+{% endblock %}

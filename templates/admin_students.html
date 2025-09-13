@@ -1,0 +1,50 @@
+{% extends "admin_base.html" %}
+{% block title %}Quản lý sinh viên{% endblock %}
+{% block content %}
+
+<h2 class="text-2xl font-semibold mb-6">Danh sách sinh viên</h2>
+
+<table class="min-w-full bg-white rounded shadow text-center">
+    <thead class="bg-gray-800 text-white">
+        <tr>
+            <th class="px-4 py-2">MSSV</th>
+            <th class="px-4 py-2">Họ tên</th>
+            <th class="px-4 py-2">Email</th>
+            <th class="px-4 py-2">Lớp</th>
+            <th class="px-4 py-2">Phòng</th>
+            <th class="px-4 py-2">Trạng thái thanh toán</th>
+            <th class="px-4 py-2">Chi tiết</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in students %}
+        <tr class="border-b">
+            <td>{{ s.student_id }}</td>
+            <td>{{ s.username }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.class_id }}</td>
+            <td>
+                {% if s.room_number %}
+                {{ s.campus }} - {{ s.block }}{{ s.room_number }}
+                {% else %}
+                --
+                {% endif %}
+            </td>
+            <td>
+                {% if s.payment_status == 'paid' %}
+                <span class="text-green-600 font-semibold">Đã thanh toán</span>
+                {% elif s.payment_status == 'unpaid' %}
+                <span class="text-red-600 font-semibold">Chưa thanh toán</span>
+                {% else %}
+                <span class="text-gray-500">Chưa có hóa đơn</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('admin_student_detail', user_id=s.user_id) }}" class="text-blue-600 hover:underline">Xem</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

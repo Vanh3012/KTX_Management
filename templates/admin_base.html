@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin - Dormitory{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-900 text-white p-4 fixed w-full top-0 left-0 z-50 flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+            <!-- Nút toggle sidebar -->
+            <button id="sidebarToggle" class="text-white focus:outline-none text-2xl">
+                ☰
+            </button>
+            <img src="../static/img/ptit-logo.png" alt="Logo PTIT" class="w-8 h-8">
+            <a href="{{ url_for('admin_dashboard') }}" class="font-bold text-lg">Trang Admin quản lý</a>
+        </div>
+        <a href="{{ url_for('logout') }}" class="text-red-400 hover:text-white">Đăng xuất</a>
+    </nav>
+    
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-30 md:hidden transition-opacity duration-300">
+    </div>
+    
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed top-16 left-0 h-[calc(100%-4rem)] w-64 bg-gray-800 text-white p-6
+                transform -translate-x-full transition-transform duration-300 z-40">
+        <ul class="space-y-4">
+            <li><a href="{{ url_for('admin_students') }}" class="hover:text-gray-400">Quản lý sinh viên</a></li>
+            <li><a href="{{ url_for('admin_rooms') }}" class="hover:text-gray-400">Quản lý phòng</a></li>
+            <li><a href="{{ url_for('admin_applications') }}" class="hover:text-gray-400">Quản lý đơn đăng ký</a></li>
+            <li><a href="{{ url_for('admin_dashboard') }}" class="hover:text-gray-400">Thống kê</a></li>
+        </ul>
+    </div>
+
+
+    <!-- Main -->
+    <main class="flex-grow pt-20 md:pl-72 p-6 transition-all duration-300">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white text-center p-4 mt-auto">
+        <p>Admin Dashboard - Hệ thống quản lý Ký túc xá PTIT</p>
+    </footer>
+
+    <!-- Script toggle sidebar -->
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+        const toggleBtn = document.getElementById("sidebarToggle");
+
+        function openSidebar() {
+            sidebar.classList.remove("-translate-x-full");
+            overlay.classList.remove("hidden");
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+        }
+
+        toggleBtn.addEventListener("click", () => {
+            if (sidebar.classList.contains("-translate-x-full")) {
+                openSidebar();
+            } else {
+                closeSidebar();
+            }
+        });
+
+        overlay.addEventListener("click", closeSidebar);
+    </script>
+
+    \<div id="flash-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 max-w-sm w-full">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash px-4 py-3 rounded-lg shadow-lg flex justify-between items-center
+                            {% if category == 'success' %} bg-green-100 text-green-800
+                            {% elif category == 'danger' %} bg-red-100 text-red-800
+                            {% else %} bg-blue-100 text-blue-800 {% endif %}">
+            <span>{{ message }}</span>
+            <button class="flash-close font-bold">✕</button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+    
+    <script>
+        document.querySelectorAll('.flash').forEach((el) => {
+            setTimeout(() => { el.remove(); }, 3500); // auto ẩn sau 3.5s
+            el.querySelector('.flash-close').onclick = () => el.remove();
+        });
+    </script>
+</body>
+
+
+</html>
